@@ -213,7 +213,7 @@ jobs:
           ref: ${{ github.event.repository.default_branch || 'main' }}
 
       - name: Review PR
-        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
         with:
           use_vertex: "true"
           github_token: ${{ steps.app-token.outputs.token }}
