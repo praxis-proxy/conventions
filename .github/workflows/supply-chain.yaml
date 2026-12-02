@@ -85,13 +85,17 @@ jobs:
   #
   # `inputs` is empty for the direct push/schedule triggers, so the `!= false`
   # test keeps reporting on for this repository and for callers that leave the
-  # default, while `report-issues: false` turns it off.
+  # default, while `report-issues: false` turns it off. The issue is filed by
+  # the praxis-bot App, which only praxis-proxy callers hold, so the job is
+  # also confined to that owner; in a called workflow the github context is
+  # the caller's repository, and the audit below runs for every caller.
   # ----------------------------------------------------------------------------
 
   report:
     needs: [audit]
     if: >-
       !cancelled()
+      && github.repository_owner == 'praxis-proxy'
       && inputs.report-issues != false
       && (needs.audit.result == 'success' || needs.audit.result == 'failure')
       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)

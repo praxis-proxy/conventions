@@ -87,6 +87,13 @@ jobs:
   # ----------------------------------------------------------------------------
 
   track:
+    # In a called workflow the github context is the caller's repository, so
+    # this is a caller check: the praxis-bot App and organization project the
+    # tracker writes to exist only for praxis-proxy, and every other caller
+    # passes empty secrets and would fail at the token step. The secrets stay
+    # required -- org callers keep passing them, and a non-org caller skips
+    # the job before any step can read them.
+    if: github.repository_owner == 'praxis-proxy'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
