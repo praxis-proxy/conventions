@@ -176,6 +176,7 @@ repository and includes drafts by default. Set
 ready for review. Above the limit, the check fails
 and the assignment workflow skips the PR. Close or merge enough
 open PRs, then edit or update the waiting PR to rerun the checks.
+The conventions check skips PRs authored by `dependabot[bot]`.
 Callers using a limit should include `edited`, `synchronize`,
 and `ready_for_review` in both workflows' event lists. When
 excluding drafts, include `converted_to_draft` in the conventions
