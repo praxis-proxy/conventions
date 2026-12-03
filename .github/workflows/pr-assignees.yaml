@@ -112,6 +112,13 @@ jobs:
         run: |
           set -euo pipefail
 
+          if [ "$MAX_OPEN_PRS" -gt 0 ] && [ "$ORG" = praxis-proxy ] &&
+            state=$(gh api "orgs/${ORG}/teams/ai-maintainers/memberships/${PR_AUTHOR}" \
+              --jq '.state' 2>/dev/null) && [ "$state" = active ]; then
+            echo "::notice::${PR_AUTHOR} is an active AI maintainer; skipping the open PR limit"
+            MAX_OPEN_PRS=0
+          fi
+
           if [ "$MAX_OPEN_PRS" -gt 0 ]; then
             open_prs=$(gh pr list --repo "$GH_REPO" --author "$PR_AUTHOR" --state open \
               --limit 1000 --json number,isDraft)
