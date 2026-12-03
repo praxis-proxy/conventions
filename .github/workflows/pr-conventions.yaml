@@ -626,6 +626,7 @@ jobs:
           app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
           private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
           permission-pull-requests: write
+          permission-members: read
 
       - name: Enforce the open PR limit
         env:
@@ -635,8 +636,16 @@ jobs:
           COUNT_DRAFT_PRS: ${{ toJSON(inputs.count-draft-prs) != 'false' }}
           MAX_OPEN_PRS: ${{ inputs.max-open-prs }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          ORG: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
+
+          if [ "$ORG" = praxis-proxy ] && [ "$BOT_APP_AVAILABLE" = true ] &&
+            state=$(gh api "orgs/${ORG}/teams/ai-maintainers/memberships/${PR_AUTHOR}" \
+              --jq '.state' 2>/dev/null) && [ "$state" = active ]; then
+            echo "::notice::${PR_AUTHOR} is an active AI maintainer; skipping the open PR limit"
+            exit 0
+          fi
 
           marker="<!-- praxis:author-open-pr-limit -->"
           open_prs=$(gh pr list --repo "$GH_REPO" --author "$PR_AUTHOR" --state open \
