@@ -78,7 +78,7 @@ jobs:
 
       - name: Supply chain audit
         if: steps.ws.outputs.empty == 'false'
-        uses: praxis-proxy/conventions/.github/actions/supply-chain-audit@b1d3ce12ea9a4d12b1e62e3af5ad76c89000a072 # v0.2.0-9-g747ec18
+        uses: praxis-proxy/conventions/.github/actions/supply-chain-audit@b93ebf3b0583483a5821d9b6209abcc5e448219b # v0.2.0-9-g747ec18
 
   # ----------------------------------------------------------------------------
   # Tracking Issue
