@@ -5,31 +5,33 @@ inputs:
   rust-version:
     description: "Stable Rust version to install"
     required: false
-    default: "1.96.0"
+    default: "1.96.1"
   nightly-toolchain:
-    description: "SHA for dtolnay/rust-toolchain nightly pin"
+    description: "Deprecated installer SHA (ignored)"
     required: false
-    default: "5b842231ba77f5c045dba54ac5560fed2db780e2" # nightly-2026-03-28
+    deprecationMessage: "The action pins the installer and exports the nightly toolchain as an output."
   cache-suffix:
     description: "Suffix for cache key uniqueness"
     required: false
     default: "cargo"
 
+outputs:
+  nightly:
+    description: "Rust toolchain installed for rustfmt"
+    value: ${{ steps.rustfmt.outputs.name }}
+
 runs:
   using: composite
   steps:
     - name: Install nightly Rust (for rustfmt)
-      uses: dtolnay/rust-toolchain@5b842231ba77f5c045dba54ac5560fed2db780e2 # nightly-2026-03-28
+      id: rustfmt
+      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
       with:
+        toolchain: nightly-2026-11-18
         components: rustfmt
 
-    - name: Register nightly under date-pinned name
-      run: |
-        rustup toolchain install nightly-2026-03-28 --profile minimal --component rustfmt
-      shell: bash
-
     - name: Install stable Rust
-      uses: dtolnay/rust-toolchain@6190aa5fb88a88ee71c12769924bbe63a9ab152e # 1.96.0
+      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
       with:
         toolchain: ${{ inputs.rust-version }}
         components: clippy

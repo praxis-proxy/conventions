@@ -56,6 +56,7 @@ jobs:
           fi
 
       - name: Set up Rust (stable + nightly fmt)
+        id: rust
         if: steps.ws.outputs.empty == 'false'
         uses: ./.github/actions/setup-rust-lint
 
@@ -77,7 +78,9 @@ jobs:
 
       - name: Lint
         if: steps.ws.outputs.empty == 'false'
-        run: make lint NIGHTLY=nightly-2026-03-28
+        env:
+          NIGHTLY: ${{ steps.rust.outputs.nightly }}
+        run: make lint
 
   # ----------------------------------------------------------------------------
   # Build + test
@@ -135,20 +138,19 @@ jobs:
   # Meta-lint (markdown, TOML, shell, workflows, spelling)
   # ----------------------------------------------------------------------------
   #
-  # Always runs, even with an empty workspace: these gates cover the
-  # template's own configs, docs, and scripts. Tools are fetched as pinned
-  # release binaries; shellcheck is preinstalled on ubuntu runners.
+  # Opt in with the ENABLE_META_LINT repository variable. ShellCheck is
+  # preinstalled on Ubuntu runners.
 
   meta-lint:
-    if: ${{ false }} # TEMPORARILY DISABLED. TODO: re-enable.
+    if: vars.ENABLE_META_LINT == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
       contents: read
     env:
-      TYPOS_VERSION: v1.42.1
+      TYPOS_VERSION: v1.53.0
       TAPLO_VERSION: "0.10.0"
-      ACTIONLINT_VERSION: "1.7.10"
+      ACTIONLINT_VERSION: "1.7.12"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -159,21 +161,32 @@ jobs:
           mkdir -p "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-          curl -sSL "https://github.com/crate-ci/typos/releases/download/${TYPOS_VERSION}/typos-${TYPOS_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
-            | tar xz -C "$HOME/.local/bin" ./typos
+          cd "$RUNNER_TEMP"
+          typos_url="https://github.com/crate-ci/typos/releases/download/${TYPOS_VERSION}"
+          actionlint_url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}"
+          curl -fsSL -o typos.tar.gz \
+            "${typos_url}/typos-${TYPOS_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL -o taplo.gz \
+            "https://github.com/tamasfe/taplo/releases/download/${TAPLO_VERSION}/taplo-linux-x86_64.gz"
+          curl -fsSL -o actionlint.tar.gz \
+            "${actionlint_url}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
 
-          curl -sSL "https://github.com/tamasfe/taplo/releases/download/${TAPLO_VERSION}/taplo-linux-x86_64.gz" \
-            | gunzip > "$HOME/.local/bin/taplo"
+          sha256sum --check <<'CHECKSUMS'
+          e9f7ad767336661a22b4977e929bdb8fef3d3d1ddb630e0cace651058e762681  typos.tar.gz
+          8fe196b894ccf9072f98d4e1013a180306e17d244830b03986ee5e8eabeb6156  taplo.gz
+          8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz
+          CHECKSUMS
+
+          tar xzf typos.tar.gz -C "$HOME/.local/bin" ./typos
+          gunzip -c taplo.gz > "$HOME/.local/bin/taplo"
           chmod +x "$HOME/.local/bin/taplo"
-
-          curl -sSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
-            | tar xz -C "$HOME/.local/bin" actionlint
+          tar xzf actionlint.tar.gz -C "$HOME/.local/bin" actionlint
 
       - name: Lint extra (typos + taplo + shellcheck + actionlint)
         run: make lint-extra
 
       - name: Markdown lint
-        run: npx --yes markdownlint-cli2@0.23.2 "**/*.md" "#target"
+        run: npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#target"
 
   # ----------------------------------------------------------------------------
   # Feature matrix (clippy + test per feature combination)

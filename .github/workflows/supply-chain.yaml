@@ -5,9 +5,8 @@ name: Supply Chain
 # ------------------------------------------------------------------------------
 #
 # Other repositories run this same file through workflow_call. The caller job
-# must grant at least the permissions the jobs below ask for. Actions are
-# pinned by SHA rather than referenced by local path, because a called
-# workflow resolves local paths against the caller's checkout.
+# must grant at least the permissions the jobs below ask for. The $/ action
+# resolves at this workflow's commit, even in another repository's checkout.
 #
 # The dependency audit is not a pull request gate: advisory-database updates
 # and duplicate dependencies appear without any commit in the PR, so the result
@@ -78,7 +77,7 @@ jobs:
 
       - name: Supply chain audit
         if: steps.ws.outputs.empty == 'false'
-        uses: praxis-proxy/conventions/.github/actions/supply-chain-audit@b1d3ce12ea9a4d12b1e62e3af5ad76c89000a072 # v0.2.0-9-g747ec18
+        uses: $/.github/actions/supply-chain-audit
 
   # ----------------------------------------------------------------------------
   # Tracking Issue
@@ -107,7 +106,7 @@ jobs:
     steps:
       - name: Generate token
         id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
           private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
@@ -133,11 +132,11 @@ jobs:
         run: |
           set -euo pipefail
           body=$(printf '%s\n' \
-            'The supply chain audit (`cargo audit` + `cargo deny check`) failed on the default branch.' \
+            "The supply chain audit (\`cargo audit\` + \`cargo deny check\`) failed on the default branch." \
             '' \
             "- Failing run: ${RUN_URL}" \
             '' \
-            'Reproduce locally with `make audit`.' \
+            "Reproduce locally with \`make audit\`." \
             'This issue closes automatically when a later run passes.')
           if [ -n "$NUMBER" ]; then
             gh issue comment "$NUMBER" --body "$body"

@@ -7,15 +7,15 @@ set -euo pipefail
 #
 # Override via environment:
 #   KIND_CLUSTER_NAME  cluster name (default: praxis-dev)
-#   GWAPI_VERSION      Gateway API CRD version (default: v1.5.1)
-#   METALLB_VERSION    MetalLB version (default: v0.14.9)
+#   GWAPI_VERSION      Gateway API CRD version (default: v1.7.0)
+#   METALLB_VERSION    MetalLB version (default: v0.16.2)
 #
 # Projects should copy this file and add project-specific
 # deployment functions after the common infrastructure.
 
 CLUSTER_NAME="${KIND_CLUSTER_NAME:-praxis-dev}"
-GWAPI_VERSION="${GWAPI_VERSION:-v1.5.1}"
-METALLB_VERSION="${METALLB_VERSION:-v0.14.9}"
+GWAPI_VERSION="${GWAPI_VERSION:-v1.7.0}"
+METALLB_VERSION="${METALLB_VERSION:-v0.16.2}"
 CONTAINER_ENGINE="${CONTAINER_ENGINE:-$(command -v podman || command -v docker || true)}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 KUBECTL="kubectl --context kind-${CLUSTER_NAME}"
@@ -54,10 +54,9 @@ install_metallb() {
     echo "==> Installing MetalLB ${METALLB_VERSION}..."
     ${KUBECTL} apply -f \
         "https://raw.githubusercontent.com/metallb/metallb/${METALLB_VERSION}/config/manifests/metallb-native.yaml"
-    ${KUBECTL} wait --namespace metallb-system \
-        --for=condition=ready pod \
-        --selector=app=metallb \
-        --timeout=300s
+    # Ready pods from a previous release can still match the app label.
+    ${KUBECTL} rollout status -n metallb-system deployment/controller --timeout=300s
+    ${KUBECTL} rollout status -n metallb-system daemonset/speaker --timeout=300s
 }
 
 configure_metallb_pool() {

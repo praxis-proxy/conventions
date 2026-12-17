@@ -5,19 +5,19 @@ inputs:
   rust-version:
     description: "Stable Rust version to install"
     required: false
-    default: "1.96.0"
+    default: "1.96.1"
 
 runs:
   using: composite
   steps:
     - name: Install stable Rust
-      uses: dtolnay/rust-toolchain@6190aa5fb88a88ee71c12769924bbe63a9ab152e # 1.96.0
+      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
       with:
         toolchain: ${{ inputs.rust-version }}
         components: llvm-tools-preview
 
     - name: Install cargo-llvm-cov
-      uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
       with:
         tool: cargo-llvm-cov
 
