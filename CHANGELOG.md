@@ -6,6 +6,8 @@ Notes for earlier releases are on the [GitHub Releases] page.
 
 ### Changed
 
+- Workflows now request GitHub App tokens for the current repository with
+  explicit permissions for each job.
 - The optional meta-lint job uses updated lint tools and verifies the
   downloaded archives. Set the repository variable `ENABLE_META_LINT` to
   `true` to run it in CI.

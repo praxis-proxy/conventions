@@ -114,7 +114,7 @@ jobs:
         with:
           app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
           private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
+          permission-members: read
 
       - name: Check organization member bypass
         id: org-member-bypass
@@ -453,7 +453,8 @@ jobs:
         with:
           app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
           private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
+          permission-pull-requests: write
+          permission-members: read
 
       - name: Check maintainer bypass
         id: maintainer-bypass

@@ -62,6 +62,8 @@ jobs:
         with:
           app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
           private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
+          permission-checks: read
+          permission-pull-requests: write
 
       - name: Convert failing PRs to draft
         env:
@@ -110,6 +112,8 @@ jobs:
         with:
           app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
           private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
+          permission-issues: read
+          permission-pull-requests: write
 
       - name: Close inactive draft PRs
         env:
@@ -159,6 +163,8 @@ jobs:
         with:
           app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
           private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
+          permission-issues: read
+          permission-pull-requests: write
 
       - name: Close inactive ready PRs
         env:
