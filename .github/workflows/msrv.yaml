@@ -5,9 +5,8 @@ name: MSRV
 # ------------------------------------------------------------------------------
 #
 # Other repositories run this same file through workflow_call. The caller job
-# must grant at least the permissions the jobs below ask for. Actions are
-# pinned by SHA rather than referenced by local path, because a called
-# workflow resolves local paths against the caller's checkout.
+# must grant at least the permissions the jobs below ask for. The $/ action
+# resolves at this workflow's commit, even in another repository's checkout.
 
 on:
   push:
@@ -53,21 +52,34 @@ jobs:
       - name: Read the MSRV from Cargo.toml
         id: msrv
         if: steps.ws.outputs.empty == 'false'
+        shell: python
         run: |
-          version=$(sed -nE 's/^rust-version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' Cargo.toml | head -1)
-          if [ -z "$version" ]; then
-            echo "::error::no rust-version in the root Cargo.toml, so there is no MSRV to check"
-            exit 1
-          fi
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          import os
+          import re
+          import tomllib
+
+          with open("Cargo.toml", "rb") as manifest:
+              root = tomllib.load(manifest)
+          package = root.get("workspace", {}).get("package", {})
+          version = package.get("rust-version", root.get("package", {}).get("rust-version"))
+          if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", version):
+              raise SystemExit("Expected a numeric rust-version in the root Cargo.toml")
+          # rustup resolves 1.x to the newest patch, but the floor is 1.x.0.
+          if version.count(".") == 1:
+              version += ".0"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"version={version}", file=output)
 
       - name: Set up Rust (MSRV)
         if: steps.ws.outputs.empty == 'false'
-        uses: praxis-proxy/conventions/.github/actions/setup-rust@b1d3ce12ea9a4d12b1e62e3af5ad76c89000a072 # v0.2.0-9-g747ec18
+        uses: $/.github/actions/setup-rust
         with:
           rust-version: ${{ steps.msrv.outputs.version }}
           cache-suffix: msrv
 
       - name: Check workspace compiles on MSRV
         if: steps.ws.outputs.empty == 'false'
+        # Override the caller's rust-toolchain.toml as well as the runner default.
+        env:
+          RUSTUP_TOOLCHAIN: ${{ steps.msrv.outputs.version }}
         run: cargo check --workspace

@@ -9,6 +9,15 @@ Notes for earlier releases are on the [GitHub Releases] page.
 - The optional meta-lint job uses updated lint tools and verifies the
   downloaded archives. Set the repository variable `ENABLE_META_LINT` to
   `true` to run it in CI.
+- Rust builds default to 1.96.1. CI installs one dated nightly for rustfmt.
+  The lint action reports the installed toolchain in its `nightly` output.
+  Its unused `nightly-toolchain` installer SHA input is deprecated.
+
+### Fixed
+
+- Reusable Rust workflows load actions from the same revision as the
+  workflow. The MSRV check uses the declared minimum patch even when
+  the caller has a newer toolchain file.
 
 [GitHub Releases]: https://github.com/praxis-proxy/conventions/releases
 [Unreleased]: https://github.com/praxis-proxy/conventions/compare/v0.8.0...HEAD
