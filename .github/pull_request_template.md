@@ -11,7 +11,8 @@
 <!-- Summarize the approach and why it is the smallest complete change. -->
 
 <!-- If this adds a filter parameter, explain why the parameter is needed,
-     what behavior it controls, and why existing configuration is insufficient. -->
+     what behavior it controls, and why existing configuration is
+     insufficient. -->
 
 ## Related issue
 

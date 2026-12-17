@@ -324,7 +324,7 @@ twice for their current assignment.
   request header; it is never put in a URL, an error message, or the
   job summary.
 - **Incomplete data never triggers a reminder.** If a timestamp is
-  missing or unparseable, or an API call fails after retries, that
+  missing or invalid, or an API call fails after retries, that
   pull request is reported and skipped for both project writes and
   reminders. Its existing project values are left alone rather than
   cleared.

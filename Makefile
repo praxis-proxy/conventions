@@ -118,7 +118,7 @@ lint-extra: check-prereqs-extra
 	typos
 	taplo fmt --check
 	shellcheck hack/*.sh .hooks/pre-commit
-	actionlint
+	bash hack/lint-workflows.sh
 
 fmt: check-prereqs-nightly
 	cargo +$(NIGHTLY) fmt --all

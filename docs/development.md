@@ -12,7 +12,7 @@
 - `cargo-mutants` (mutation testing, optional)
 - `cargo-hack` (feature matrix checks, optional)
 - `typos`, `taplo`, `shellcheck`, `actionlint`
-  (non-Rust lint, required by `make lint`)
+  (non-Rust lint, required by `make lint-extra`)
 
 ## Conventions
 

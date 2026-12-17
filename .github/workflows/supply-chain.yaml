@@ -133,11 +133,11 @@ jobs:
         run: |
           set -euo pipefail
           body=$(printf '%s\n' \
-            'The supply chain audit (`cargo audit` + `cargo deny check`) failed on the default branch.' \
+            "The supply chain audit (\`cargo audit\` + \`cargo deny check\`) failed on the default branch." \
             '' \
             "- Failing run: ${RUN_URL}" \
             '' \
-            'Reproduce locally with `make audit`.' \
+            "Reproduce locally with \`make audit\`." \
             'This issue closes automatically when a later run passes.')
           if [ -n "$NUMBER" ]; then
             gh issue comment "$NUMBER" --body "$body"
