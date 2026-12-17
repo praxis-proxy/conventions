@@ -210,13 +210,14 @@ is reopened, or goes back to draft and is marked ready.
 
 ### Pull Request Review Responses
 
-Being assigned to a pull request means you owe it an
-initial review. The [review tracker][tracker] shows who
-has not responded yet on [project #13][board], in the
-"Awaiting response from" and "Oldest outstanding
-response (days)" fields, and reminds anyone who has owed
-a review for three business days, once more three
-business days after that, and then stops.
+Assignees owe standard PRs an initial review. [Experimental PRs] can
+still get assignments and reminders, but a response is optional.
+A response alone never counts as [graduation] approval.
+
+The [review tracker][tracker] shows who has yet to respond on
+[project #13][board] in the "Awaiting response from" and "Oldest
+outstanding response (days)" fields. It reminds those assignees after
+three business days and once more three business days later.
 
 Two things stop your timer: a submitted review of any
 kind (approve, request changes, or comment), and an
@@ -234,5 +235,7 @@ See [pr-review-tracker.md] for the exact calculations,
 the permissions involved, and how to turn it on.
 
 [board]: https://github.com/orgs/praxis-proxy/projects/13
+[experimental PRs]: conventions.md#experimental-prs
+[graduation]: conventions.md#graduation
 [pr-review-tracker.md]: ./pr-review-tracker.md
 [tracker]: ../.github/workflows/pr-review-tracker.yaml

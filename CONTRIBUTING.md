@@ -36,6 +36,17 @@ go through the [proposal process].
 
 [proposal process]: https://github.com/praxis-proxy/enhancements/blob/main/docs/process.md
 
+## Pull Request Review
+
+[Standard review] applies by default. An [experimental PR] can merge
+without human review while the entire change stays behind an opt-in
+build tag. [Graduation] requires a maintainer or Project Lead to review
+and approve the whole feature.
+
+[Standard review]: docs/conventions.md#standard-prs
+[experimental PR]: docs/conventions.md#experimental-prs
+[Graduation]: docs/conventions.md#graduation
+
 ## Pull Request Gates
 
 CI enforces these reviewability checks:

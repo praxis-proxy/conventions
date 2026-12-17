@@ -10,6 +10,10 @@
 
 <!-- Explain the approach and any trade-offs reviewers should know about. -->
 
+<!-- For an experimental iteration, add the experimental label, name the
+     build feature and describe checks with it on and off. For graduation,
+     link the iterations and show the whole feature for maintainer review. -->
+
 ## Related issue
 
 <!-- Add the issue number. Change "Closes" to "Refs" if the issue should
