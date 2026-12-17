@@ -12,6 +12,8 @@ Notes for earlier releases are on the [GitHub Releases] page.
 - Rust builds default to 1.96.1. CI installs one dated nightly for rustfmt.
   The lint action reports the installed toolchain in its `nightly` output.
   Its unused `nightly-toolchain` installer SHA input is deprecated.
+- Local kind clusters use Gateway API v1.7.0 and MetalLB v0.16.2 by
+  default. Setup waits for both MetalLB rollouts before applying the pool.
 
 ### Fixed
 
