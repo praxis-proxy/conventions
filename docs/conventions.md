@@ -660,7 +660,9 @@ through standard review.
 Reviewing individual iterations does not replace review of the whole
 feature at [graduation](#graduation). Authorship, DCO sign-off, testing,
 CI and repository merge rules still apply. Experimental features may
-change or be removed before graduation.
+change or be removed before graduation. When a published crate includes
+experimental source, explain in its build feature guide that the feature
+has yet to receive full graduation review and approval.
 
 ### Graduation
 
@@ -675,9 +677,11 @@ or moving its code into an ungated path also requires graduation.
 Prefer a single standard PR for graduation. Link the iterations and
 provide a cumulative diff covering the implementation, tests and
 documentation, even if the final patch only removes a build tag.
-Review the result for correctness, API design, compatibility and
-performance. If a single PR is impractical, record the same full review
-and approval on GitHub before merging any change that exposes the feature.
+Review the whole feature for security, correctness, API design,
+compatibility and performance. For a large experiment, review the
+cumulative diff in manageable sections as the work progresses. Record
+the full review and approval on GitHub before merging any change that
+exposes the feature.
 
 ### Commit Messages
 
