@@ -14,6 +14,7 @@ Notes for earlier releases are on the [GitHub Releases] page.
 - Rust builds default to 1.100.1. CI installs one dated nightly for rustfmt.
   The lint action reports the installed toolchain in its `nightly` output.
   Its unused `nightly-toolchain` installer SHA input is deprecated.
+- The template workspace declares Tokio 1.54.2 for new crates.
 - Local kind clusters use Gateway API v1.7.0 and MetalLB v0.16.2 by
   default. Setup waits for both MetalLB rollouts before applying the pool.
 
