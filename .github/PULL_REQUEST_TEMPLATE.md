@@ -11,8 +11,10 @@
 <!-- Explain the approach and any trade-offs reviewers should know about. -->
 
 <!-- For an experimental iteration, add the experimental label, name the
-     build feature and describe checks with it on and off. For graduation,
-     link the iterations and show the whole feature for maintainer review. -->
+     build feature and show test results with it on and off. Check that
+     the default build leaves it off, including through dependencies.
+     For graduation, link the iterations and show the whole feature for
+     maintainer review. -->
 
 ## Related issue
 

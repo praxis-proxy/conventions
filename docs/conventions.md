@@ -646,10 +646,16 @@ human code review or approval when **both** conditions hold.
   example, a Cargo feature can gate the code and enable the
   `experimental` marker. Builds without that feature stay unchanged.
 
-Name the build feature in the PR and describe how you verified builds
-with and without it. A runtime switch alone does not qualify. If the PR
-also changes shared code, CI or release settings, split that work out
-for standard review or send the whole PR through standard review.
+Check the full default build. For example, the Praxis server enables
+`policy-experimental-ratelimit` through `policy-builtins` by default.
+Changes to that limiter therefore require standard review. A runtime
+switch alone does not qualify.
+
+Keep the experiment in its own files or modules so CI can check which
+paths changed. Name the build feature in the PR and show test results
+with it on and off. If the PR also changes shared code, CI or release
+settings, split that work out for standard review or send the whole PR
+through standard review.
 
 Reviewing individual iterations does not replace review of the whole
 feature at [graduation](#graduation). Authorship, DCO sign-off, testing,
