@@ -624,8 +624,21 @@ approval before merge.
 
 ### Experimental PRs
 
-You can submit and merge an iteration without human code review or
-approval when **both** conditions hold.
+The proposed pilot targets early January 2027. Only [maintainers] and
+[reviewers] of a participating repository can use it. Keep standard
+review in place until the repository can enforce eligibility and
+preserve the approval requirements for all other PRs.
+
+Every pilot PR gets automated review before merge. A person must also
+review each iteration before release, even if that review happens after
+merge. To assess the trade-off, compare time to merge and issues found
+after merge with similar standard PRs.
+
+[maintainers]: ../MAINTAINERS.md#maintainers
+[reviewers]: ../MAINTAINERS.md#reviewers
+
+During the pilot, you can submit and merge an iteration without prior
+human code review or approval when **both** conditions hold.
 
 - The PR carries the `experimental` label.
 - The entire change is confined to the experiment. Its code stays
@@ -638,10 +651,10 @@ with and without it. A runtime switch alone does not qualify. If the PR
 also changes shared code, CI or release settings, split that work out
 for standard review or send the whole PR through standard review.
 
-Human feedback is welcome at any time. The exception defers line-by-line
-review until graduation. It leaves authorship, DCO sign-off, testing,
-CI and repository merge rules in place. Experimental features may change
-or be removed before graduation.
+Reviewing individual iterations does not replace review of the whole
+feature at [graduation](#graduation). Authorship, DCO sign-off, testing,
+CI and repository merge rules still apply. Experimental features may
+change or be removed before graduation.
 
 ### Graduation
 

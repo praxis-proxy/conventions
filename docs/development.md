@@ -211,7 +211,8 @@ is reopened, or goes back to draft and is marked ready.
 ### Pull Request Review Responses
 
 Assignees owe standard PRs an initial review. [Experimental PRs] can
-still get assignments and reminders, but a response is optional.
+still get assignments and reminders. Individual assignees may respond
+after merge, but each pilot PR needs human review before release.
 A response alone never counts as [graduation] approval.
 
 The [review tracker][tracker] shows who has yet to respond on

@@ -75,8 +75,9 @@ They support the overall quality and alignment of the code.
 #### Responsibilities
 
 **Code Review**. Reviewers provide the initial review of standard pull
-requests and hand them off to maintainers for final approval. Review is
-optional for [experimental PRs](docs/conventions.md#experimental-prs).
+requests and hand them off to maintainers for final approval. During the
+[experimental pilot](docs/conventions.md#experimental-prs), reviewers
+can review an iteration after merge, before release.
 
 #### Criteria
 
@@ -98,10 +99,11 @@ GitHub Issues, accepting incoming issues and assigning them a milestone
 and date (or declining them with clearly documented reasoning).
 
 **Pull request review**. Maintainers are responsible for deep technical
-review and final approval of standard pull requests. Experimental
-iterations can merge without that approval. At [graduation], a repository
-maintainer or Project Lead must review and approve the whole feature.
-Maintainers remain responsible for code that enters the project.
+review and final approval of standard pull requests. During the pilot,
+maintainers ensure that a person reviews each experimental PR before
+release, even if it merged without prior approval. At [graduation], a
+repository maintainer or Project Lead must review and approve the whole
+feature. Maintainers remain responsible for code that enters the project.
 
 [graduation]: docs/conventions.md#graduation
 

@@ -1,9 +1,9 @@
 # PR Review Tracker
 
 The tracker measures the wait for each assignee's *first* response.
-It also tracks [experimental PRs](conventions.md#experimental-prs),
-where a response is optional. Neither a board entry nor a reminder
-requires an experimental PR to wait for review.
+It also tracks [experimental PRs](conventions.md#experimental-prs).
+A reminder does not block a pilot PR from merging. The tracker stops
+at merge, so maintainers still need to verify human review before release.
 
 Two things are produced:
 

@@ -38,10 +38,11 @@ go through the [proposal process].
 
 ## Pull Request Review
 
-[Standard review] applies by default. An [experimental PR] can merge
-without human review while the entire change stays behind an opt-in
-build tag. [Graduation] requires a maintainer or Project Lead to review
-and approve the whole feature.
+Use [standard review] unless your repository has enabled the
+[experimental PR] pilot and your change qualifies. During the pilot,
+human review can follow merge and must happen before release.
+[Graduation] requires a maintainer or Project Lead to review and approve
+the whole feature.
 
 [Standard review]: docs/conventions.md#standard-prs
 [experimental PR]: docs/conventions.md#experimental-prs
