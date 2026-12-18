@@ -6,6 +6,8 @@ Notes for earlier releases are on the [GitHub Releases] page.
 
 ### Changed
 
+- The template no longer assigns PRs automatically. Repositories can still
+  call `pr-assignees.yaml` explicitly.
 - Workflows now request GitHub App tokens for the current repository with
   explicit permissions for each job.
 - The optional meta-lint job uses updated lint tools and verifies the
