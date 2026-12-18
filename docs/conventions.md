@@ -629,10 +629,11 @@ The proposed pilot targets early January 2027. Only [maintainers] and
 review in place until the repository can enforce eligibility and
 preserve the approval requirements for all other PRs.
 
-Every pilot PR gets automated review before merge. A person must also
-review each iteration before release, even if that review happens after
-merge. To assess the trade-off, compare time to merge and issues found
-after merge with similar standard PRs.
+Every pilot PR gets automated review before merge. Someone other than
+the author must also review each iteration and record that review on the
+PR before release. This human review can happen after merge. To assess
+the trade-off, compare time to merge and issues found after merge with
+similar standard PRs.
 
 [maintainers]: ../MAINTAINERS.md#maintainers
 [reviewers]: ../MAINTAINERS.md#reviewers

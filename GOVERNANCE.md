@@ -100,10 +100,11 @@ and date (or declining them with clearly documented reasoning).
 
 **Pull request review**. Maintainers are responsible for deep technical
 review and final approval of standard pull requests. During the pilot,
-maintainers ensure that a person reviews each experimental PR before
-release, even if it merged without prior approval. At [graduation], a
-repository maintainer or Project Lead must review and approve the whole
-feature. Maintainers remain responsible for code that enters the project.
+maintainers ensure that someone other than the author reviews each
+experimental PR before release, even if it merged without prior approval.
+At [graduation], a repository maintainer or Project Lead must review and
+approve the whole feature. Maintainers remain responsible for code that
+enters the project.
 
 [graduation]: docs/conventions.md#graduation
 
