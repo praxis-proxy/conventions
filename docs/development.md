@@ -2,7 +2,8 @@
 
 ## Requirements
 
-- Rust stable 1.96+
+- Rust stable 1.100.1 (pinned for local builds and CI). The minimum
+  supported Rust version is 1.96.
 - Rust nightly (for `rustfmt`)
 - `cargo-machete` 0.9.2 (unused dependency detection).
   Install with `cargo install cargo-machete --version '=0.9.2' --locked`.
