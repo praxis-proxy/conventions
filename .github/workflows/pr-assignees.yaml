@@ -16,25 +16,15 @@ name: PR Assignees
 # assigned to the fewest open PRs in the repository, with ties broken at
 # random.
 #
-# This runs on pull_request_target so fork PRs get the praxis-bot token too.
-# Everything goes through the GitHub API; PR code is never checked out, and
-# the job's own GITHUB_TOKEN gets no permissions.
-#
-# Other repositories run this same file through workflow_call, from a caller
-# triggered by `pull_request_target: [opened, reopened, ready_for_review]`
-# (plain pull_request withholds the secrets from fork PRs). The caller job
-# needs no permissions of its own, but must pass the praxis-bot secrets. When
-# this runs here on pull_request_target the inputs context is empty, so each
-# input's default is repeated where the input is read.
+# Callers use pull_request_target so fork PRs get the praxis-bot token too.
+# They pass the praxis-bot secrets and need no permissions of their own.
+# This workflow uses only the GitHub API and never checks out PR code.
 #
 # The praxis-bot GitHub App token needs these permissions for this to work:
 #   - Repository "Pull requests": read & write (read PRs, add assignees)
 #   - Organization "Members": read             (team membership lookups)
 
 on:
-  # Safe here: nothing from the PR is checked out or run.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [opened, reopened, ready_for_review]
   workflow_call:
     inputs:
       max-open-prs:
