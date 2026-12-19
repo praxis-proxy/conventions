@@ -13,6 +13,11 @@ workspace crates inherit this version.
 
 Before tagging a release:
 
+- [ ] Identify every [experimental pilot PR](conventions.md#experimental-prs)
+  included since the previous release. Verify that a recorded human review
+  by someone other than the PR author covers the merged diff, including any
+  changes added after an earlier review. Complete any missing review before
+  tagging, including for PRs merged after the version bump.
 - [ ] Lints are clean (`make lint`)
 - [ ] All tests pass locally (`make test`)
 - [ ] Dependency audit passes (`make audit`)

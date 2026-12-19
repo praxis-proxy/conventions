@@ -1,16 +1,16 @@
 # PR Review Tracker
 
-Shows which pull request assignees have not yet submitted an initial
-review, how long each has been waiting, and reminds them when they are
-overdue. This tracks the *first* response only; it does not follow
-later review rounds.
+The tracker measures the wait for each assignee's *first* response.
+It also tracks [experimental PRs](conventions.md#experimental-prs).
+A reminder does not block a pilot PR from merging. The tracker stops
+at merge, so maintainers still need to verify human review before release.
 
 Two things are produced:
 
 - Two fields on [project #13] are kept up to date for every tracked
   pull request.
-- A reminder comment is posted on a pull request when an assignee has
-  owed an initial review for too long.
+- A reminder comment is posted when an assignee reaches the
+  [reminder threshold](#reminders) without responding.
 
 [project #13]: https://github.com/orgs/praxis-proxy/projects/13
 
@@ -173,7 +173,7 @@ threshold twice a year.
 For each tracked pull request:
 
 - **"Awaiting response from"** (Text) lists the current assignees who
-  still owe an initial review, comma separated and alphabetical, for
+  have yet to respond, comma separated and alphabetical, for
   example `ada, grace`. Logins are written without a leading `@`,
   since a project text field does not notify anyone.
 - **"Oldest outstanding response (days)"** (Number) is the longest
@@ -229,18 +229,16 @@ untouched; removing both is caught by four tests.
 Policy: a first reminder after **3 business days**, then one follow-up
 after a further **3 business days**, then silence for that assignment.
 
-The comment mentions only the people who are currently assigned, still
-owe an initial review, and have reached their threshold:
+The comment mentions only current assignees who have reached their
+threshold without responding.
 
 ```text
 @ada — This PR has been awaiting your initial review for 3 business days.
 ```
 
-The message reports how long the review has been **owed**, not how
-long ago the person was assigned. Those differ whenever a
-draft-to-ready transition moved the clock, so wording it as "assigned
-N business days ago" would be wrong on exactly the pull requests that
-bounce through draft most often.
+The message reports how long the PR has waited for a response.
+Moving a PR from draft to ready restarts the clock, so that wait can
+be shorter than the time since assignment.
 
 Multiple assignees on one pull request are evaluated independently and
 can be at different stages; one comment per run carries a line for
