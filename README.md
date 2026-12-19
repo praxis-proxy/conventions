@@ -25,8 +25,8 @@ a project.
 - **Supply chain**: `cargo audit` + `cargo deny` with
   pinned registries and a license allowlist
 - **Reviewability**: PRs capped at 750 added production
-  lines, with required descriptions, conventional
-  commits, DCO sign-off, and signed commits
+  lines, with conventional commits, DCO sign-off,
+  and signed commits
 - **Issue hygiene**: new issues are flagged for triage,
   and anyone assigned to an issue that hasn't been
   triaged yet is unassigned
@@ -83,7 +83,7 @@ pinned to a tagged commit of this repository:
 
 | Workflow | Inputs |
 | --- | --- |
-| `pr-conventions.yaml` | `max-additions`, `context-only`, `max-open-prs`, `count-draft-prs`, `description-team-bypass`, `bypass-teams`, `conventions-doc`, `commit-subject-pattern`, `commit-subject-max-length`, `dco-check`, `dep-version-check` |
+| `pr-conventions.yaml` | `max-additions`, `context-only`, `max-open-prs`, `count-draft-prs`, `conventions-doc`, `commit-subject-pattern`, `commit-subject-max-length`, `dco-check`, `dep-version-check` |
 | `pr-housekeeping.yaml` | `stale-draft-days`, `stale-days` |
 | `pr-assignees.yaml` | `maintainer-teams`, `reviewer-teams`, `max-open-prs`, `count-draft-prs`, `auto-assign-maintainer` |
 | `pr-review-tracker.yaml` | `dry-run`, `apply-project`, `apply-reminders`, `project-number` |

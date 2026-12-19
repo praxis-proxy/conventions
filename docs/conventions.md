@@ -664,13 +664,6 @@ its code. The gates:
   check runs normally. Other contributors should split
   larger changes into a stack of reviewable PRs. Override
   label: `skip/pr-conventions` (reviewers only).
-- **Description**: ready PRs need non-empty **Why**, **What**, and
-  **How** sections and a related issue reference such as
-  `Closes #123` or `Refs #123`, or a Markdown link to the GitHub Actions
-  job the PR addresses. Dependabot and Praxis Bot PRs skip
-  this check. If you add a filter parameter,
-  explain why it is needed, what it controls, and why existing
-  configuration is insufficient.
 - **Commit format**: subjects follow the conventional
   commit format above.
 - **DCO**: every commit carries a `Signed-off-by`
@@ -687,6 +680,10 @@ its code. The gates:
   frontmatter and lifecycle rules in the centralized
   [enhancements](https://github.com/praxis-proxy/enhancements/blob/main/docs/process.md)
   repository.
+
+When adding a filter parameter, explain what it controls,
+why it is needed, and why the existing configuration is
+insufficient.
 
 A PR with a user-visible change also adds an entry to
 `CHANGELOG.md` under `[Unreleased]`, in the same PR. CI

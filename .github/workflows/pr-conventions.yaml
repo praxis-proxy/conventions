@@ -23,7 +23,7 @@ name: PR Conventions
 on:
   pull_request:
     branches: [main]
-    types: [opened, edited, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
     inputs:
       max-additions:
@@ -31,7 +31,7 @@ on:
         type: number
         default: 750
       context-only:
-        description: Run only the PR description and optional open PR limit checks
+        description: Run only the open PR limit check when max-open-prs is positive
         type: boolean
         default: false
       max-open-prs:
@@ -42,16 +42,6 @@ on:
         description: Count drafts toward the per-author open PR limit
         type: boolean
         default: true
-      description-team-bypass:
-        description: Allow the configured teams to bypass the description check
-        type: boolean
-        default: true
-      bypass-teams:
-        description: >-
-          Comma-separated org team slugs whose members skip the description
-          check. Every slug must be a real team in the org.
-        type: string
-        default: project-leadership,core-maintainers
       conventions-doc:
         description: Repository path of the conventions document PR comments link to
         type: string
@@ -428,180 +418,6 @@ jobs:
             echo "::error::PR has ${added} non-test lines added (limit: ${MAX_ADDITIONS})"
             exit 1
           fi
-
-  # ----------------------------------------------------------------------------
-  # PR Description Check
-  # ----------------------------------------------------------------------------
-
-  pr-description-check:
-    if: >-
-      ${{ !github.event.pull_request.draft
-          && github.event.pull_request.user.login != 'dependabot[bot]'
-          && github.event.pull_request.user.login != 'praxis-bot-app[bot]' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      pull-requests: write
-    env:
-      # Actions secrets are withheld from fork and Dependabot PRs.
-      BOT_APP_AVAILABLE: ${{ secrets.PRAXIS_BOT_APP_ID != '' }}
-    steps:
-      - name: Generate token
-        id: app-token
-        if: env.BOT_APP_AVAILABLE == 'true'
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          app-id: ${{ secrets.PRAXIS_BOT_APP_ID }}
-          private-key: ${{ secrets.PRAXIS_BOT_APP_PRIVATE_KEY }}
-          permission-pull-requests: write
-          permission-members: read
-
-      - name: Check maintainer bypass
-        id: maintainer-bypass
-        if: env.BOT_APP_AVAILABLE == 'true' && toJSON(inputs.description-team-bypass) != 'false'
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          ORG: ${{ github.repository_owner }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          BYPASS_TEAMS: ${{ inputs.bypass-teams || 'project-leadership,core-maintainers' }}
-        run: |
-          set -euo pipefail
-          bypass=false
-          IFS=',' read -ra teams <<< "$BYPASS_TEAMS"
-          for team in "${teams[@]}"; do
-            slug="$(echo "$team" | xargs)"
-            [ -z "$slug" ] && continue
-            state="$(gh api "/orgs/${ORG}/teams/${slug}/memberships/${PR_AUTHOR}" \
-              --jq '.state' 2>/dev/null || true)"
-            if [ "$state" = "active" ]; then
-              echo "::notice::${PR_AUTHOR} is on '${slug}'; bypassing description check"
-              bypass=true
-              break
-            fi
-          done
-          echo "bypass=${bypass}" >> "$GITHUB_OUTPUT"
-
-      - name: Check for why, what, and how
-        if: steps.maintainer-bypass.outputs.bypass != 'true'
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BOT_TOKEN: ${{ steps.app-token.outputs.token }}
-          CONVENTIONS_DOC: ${{ inputs.conventions-doc || 'docs/conventions.md' }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: |
-          labels=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json labels -q '.labels[].name')
-          if echo "$labels" | grep -q '^skip/pr-conventions$'; then
-            echo "skip/pr-conventions label present, skipping description check"
-            exit 0
-          fi
-
-          missing=$(python3 - <<'PY'
-          import os
-          import re
-
-          body = re.sub(r"<!--.*?-->", "", os.environ.get("PR_BODY", ""), flags=re.DOTALL)
-          visible_lines = []
-          fence_char = None
-          fence_length = 0
-          for line in body.splitlines():
-              fence = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
-              if fence_char is None:
-                  if fence:
-                      fence_char = fence.group(1)[0]
-                      fence_length = len(fence.group(1))
-                      continue
-              else:
-                  if (
-                      fence
-                      and fence.group(1)[0] == fence_char
-                      and len(fence.group(1)) >= fence_length
-                      and re.fullmatch(r" {0,3}(?:`{3,}|~{3,})\s*", line)
-                  ):
-                      fence_char = None
-                      fence_length = 0
-                  continue
-              visible_lines.append(line)
-
-          headings = {
-              "why": re.compile(r"^#{1,6}\s+why\b", re.IGNORECASE),
-              "what": re.compile(r"^#{1,6}\s+what\b", re.IGNORECASE),
-              "how": re.compile(r"^#{1,6}\s+how\b", re.IGNORECASE),
-          }
-          issue_reference = re.compile(
-              r"^\s*(?:closes?|fix(?:es|ed)?|resolves?|refs?|related to|part of)\s+(?:[\w.-]+/[\w.-]+)?#[1-9]\d*\b",
-              re.IGNORECASE,
-          )
-          ci_job_reference = re.compile(
-              r"\[[^\]\n]+\]\(https://github\.com/[\w.-]+/[\w.-]+"
-              r"/actions/runs/[1-9]\d*/job/[1-9]\d+(?:#step:[1-9]\d*:[1-9]\d*)?\)"
-          )
-          sections = {}
-          current = None
-          current_level = None
-          for line in visible_lines:
-              heading = re.match(r"^(#{1,6})\s+(.*)$", line.strip())
-              if not heading:
-                  if current:
-                      sections[current].append(line)
-                  continue
-
-              level = len(heading.group(1))
-              title = heading.group(2)
-              match = next((name for name, pattern in headings.items() if pattern.match(line.strip())), None)
-              if match:
-                  current = match
-                  current_level = level
-                  sections.setdefault(current, [])
-              elif current and level <= current_level:
-                  current = None
-                  current_level = None
-
-          missing = []
-          for name in headings:
-              content = "\n".join(sections.get(name, []))
-              content = content.strip()
-              if not content:
-                  missing.append(name)
-          if not any(
-              issue_reference.search(line) or ci_job_reference.search(line)
-              for line in visible_lines
-          ):
-              missing.append("issue")
-          print(" ".join(missing))
-          PY
-          )
-
-          if [ -n "$missing" ]; then
-            marker="<!-- praxis:pr-description-check-v3 -->"
-            details=""
-            for section in $missing; do
-              if [ "$section" = "issue" ]; then
-                details="${details}"$'\n- Related issue: add Closes #123 or Refs #123, or link the GitHub Actions job this PR addresses.'
-              else
-                details="${details}"$'\n- '"${section^}"': add a short explanation under the section heading.'
-              fi
-            done
-            if [ -n "$BOT_TOKEN" ]; then
-              if ! already=$(gh api --paginate "repos/${GH_REPO}/issues/${PR_NUMBER}/comments?per_page=100" \
-                --jq ".[] | select(.body | contains(\"${marker}\")) | .id"); then
-                echo "::warning::Could not look up existing description comments"
-              elif [ -z "$already" ]; then
-                gh pr comment "$PR_NUMBER" --repo "$GH_REPO" \
-                  --body "${marker}
-          This PR needs non-empty **Why**, **What**, and **How** sections plus a related issue reference or a link to the GitHub Actions job it addresses.${details}
-
-          See [PR conventions](${CONVENTIONS_DOC})." \
-                  || echo "::warning::Could not post description guidance"
-              fi
-            fi
-            printf 'PR description requirements:%s\n' "$details" >> "$GITHUB_STEP_SUMMARY"
-            echo "::error::PR description or issue reference is missing: $missing"
-            exit 1
-          fi
-
-          echo "PR description contains non-empty Why, What, and How sections and a related reference."
 
   # ----------------------------------------------------------------------------
   # Author Open PR Limit
