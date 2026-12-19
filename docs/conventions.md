@@ -609,18 +609,19 @@ such as Dependabot. Other bots and tools cannot submit PRs.
 
 On both review paths, cryptographically sign every commit and certify the
 [Developer Certificate of Origin](https://developercertificate.org/)
-with a `Signed-off-by:` trailer. Before submitting a PR, verify the
-change does only what you intended and run the test suite locally.
-The same rules apply to drafts.
+with a `Signed-off-by:` trailer. Your sign-off also affirms that you
+have reviewed and fully understand the change.
+
+Before submitting a PR, read every line of the diff. If you cannot
+explain a line, do not submit it. Verify that the change does only
+what you intended and run the test suite locally. The same rules apply
+to drafts.
 
 ### Standard PRs
 
 Use standard review unless the entire PR qualifies for the
-[experimental path](#experimental-prs). Before submission, read every
-line of the diff. If you cannot explain a line, do not submit it.
-Your sign-off also affirms that you have reviewed and fully understand
-the change. Each standard PR needs full human review and maintainer
-approval before merge.
+[experimental path](#experimental-prs). Each standard PR needs full
+human review and maintainer approval before merge.
 
 ### Experimental PRs
 
