@@ -17,6 +17,12 @@ Notes for earlier releases are on the [GitHub Releases] page.
 - Local kind clusters use Gateway API v1.7.0 and MetalLB v0.16.2 by
   default. Setup waits for both MetalLB rollouts before applying the pool.
 
+### Removed
+
+- PR conventions no longer check the pull request description. When updating
+  the workflow pin, remove `description-team-bypass` and `bypass-teams` from
+  callers and drop `pr-description-check` from required status checks.
+
 ### Fixed
 
 - Reusable Rust workflows load actions from the same revision as the
