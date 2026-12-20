@@ -2,7 +2,8 @@
 
 ## Requirements
 
-- Rust stable 1.96+
+- Rust stable 1.100.1 (pinned for local builds and CI). The minimum
+  supported Rust version is 1.96.
 - Rust nightly (for `rustfmt`)
 - `cargo-machete` 0.9.2 (unused dependency detection).
   Install with `cargo install cargo-machete --version '=0.9.2' --locked`.
@@ -184,12 +185,10 @@ caller's events so the check refreshes when a PR becomes a draft.
 
 ### Pull Request Assignees
 
-By default, a pull request gets two assignees once it is ready
-for review: a maintainer from `core-maintainers` and
-a reviewer from `core-reviewers`. The [PR assignees][assignees]
-workflow assigns them when the PR is opened, reopened,
-or marked ready for review, so drafts wait until they
-are marked ready. Repositories that call the workflow
+Automatic assignment is paused in this repository. Other repositories
+can still call the [PR assignees][assignees] workflow. By default, it
+assigns a maintainer from `core-maintainers` and a reviewer from
+`core-reviewers` once a PR is ready for review. Callers can
 pick their own teams with the `maintainer-teams` and
 `reviewer-teams` inputs. Set `auto-assign-maintainer: false`
 to have the workflow assign a reviewer only and leave maintainer
@@ -203,8 +202,7 @@ already assigned, it counts them and only fills the
 role that is missing.
 
 Changing the assignees by hand is fine. The workflow
-never removes anyone, and it only runs again if the PR
-is reopened, or goes back to draft and is marked ready.
+never removes anyone. The caller controls when it runs again.
 
 [assignees]: ../.github/workflows/pr-assignees.yaml
 
