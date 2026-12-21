@@ -20,13 +20,13 @@ runs:
         toolchain: ${{ inputs.rust-version }}
 
     - name: Install cargo-audit
-      uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+      uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
       with:
         tool: cargo-audit
 
     - name: Install cargo-deny
       if: inputs.run-deny == 'true'
-      uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+      uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
       with:
         tool: cargo-deny
 
