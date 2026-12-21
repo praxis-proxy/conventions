@@ -36,6 +36,18 @@ go through the [proposal process].
 
 [proposal process]: https://github.com/praxis-proxy/enhancements/blob/main/docs/process.md
 
+## Pull Request Review
+
+Use [standard review] unless your repository has enabled the
+[experimental PR] pilot and your change qualifies. During the pilot,
+human review can follow merge and must happen before release.
+[Graduation] requires a maintainer or Project Lead to review and approve
+the whole feature.
+
+[Standard review]: docs/conventions.md#standard-prs
+[experimental PR]: docs/conventions.md#experimental-prs
+[Graduation]: docs/conventions.md#graduation
+
 ## Pull Request Gates
 
 CI enforces these reviewability checks:

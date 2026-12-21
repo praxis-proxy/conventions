@@ -74,9 +74,10 @@ They support the overall quality and alignment of the code.
 
 #### Responsibilities
 
-**Code Review**. Reviewers provide initial review of pull requests,
-and hand-off to maintainers for final approvals. Reviewers are
-auto-assigned to pull requests.
+**Code Review**. Reviewers provide the initial review of standard pull
+requests and hand them off to maintainers for final approval. During the
+[experimental pilot](docs/conventions.md#experimental-prs), reviewers
+can review an iteration after merge, before release.
 
 #### Criteria
 
@@ -97,10 +98,15 @@ found and resolved.
 GitHub Issues, accepting incoming issues and assigning them a milestone
 and date (or declining them with clearly documented reasoning).
 
-**Pull request review**. Maintainers are responsible for providing deep
-technical review and the final approval for GitHub Pull Requests. They
-hold the ultimate responsibility for code that makes it into the project.
-Maintainers are auto-assigned to pull requests.
+**Pull request review**. Maintainers are responsible for deep technical
+review and final approval of standard pull requests. During the pilot,
+maintainers ensure that someone other than the author reviews each
+experimental PR before release, even if it merged without prior approval.
+At [graduation], a repository maintainer or Project Lead must review and
+approve the whole feature. Maintainers remain responsible for code that
+enters the project.
+
+[graduation]: docs/conventions.md#graduation
 
 **Milestones**. Maintainers are responsible for setting milestones, with
 estimated release dates. Project boards should consist of multiple
